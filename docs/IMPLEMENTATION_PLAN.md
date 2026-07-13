@@ -60,3 +60,124 @@ Each phase is built and smoke-tested before the next starts, per the SDD's "Impl
 - Smoke test: both servers boot cleanly and the frontend can hit the backend `/health` endpoint.
 
 Everything beyond this (real CSV parsing, health formulas, diagnosis logic, simulation, reports, deployment) is explicitly out of scope for this pass and belongs to Phases 2–7 above.
+
+## 5a. The BusinessDNA Constitution (adopted before Phase 3)
+
+The user supplied a "Constitution" — a product/UX/brand charter — that from Phase 3 onward
+governs UX, branding, and engineering decisions, with the PRD/SDD remaining the source of
+functional requirements. Rule going forward, per the user: **whenever a new DB field or API
+change is introduced, check it against the PRD/SDD first, and log the rationale here before
+implementing — no silent architectural drift.** This subsection is that log.
+
+### Decisions made on adoption
+
+1. **Business Genome Sequencing ceremony → Phase 3, not Phase 2.** Triggered immediately
+   after a successful upload, while the first Business Pulse is being computed — not an
+   artificial delay. Implementation: the staged reveal (Reading Sales / Reading Customers /
+   Finding Relationships / Learning Patterns) is gated on the real `GET /api/dashboard`
+   request actually resolving; if real computation is slower than the staged minimum, the UI
+   holds on the last step rather than faking completion. Skippable.
+
+2. **Diagnosis schema expanded before Phase 4.** Canonical fields: `symptoms`, `evidence`,
+   `diagnosis`, `severity`, `treatment_plan`, `confidence` — six fields, replacing the SDD's
+   original five (`issue`, `cause`, `confidence`, `impact`, `recommendation`). Rationale: the
+   PRD's own Root Cause Engine (Module 3) already specified a 5-stage chain — Problem →
+   Evidence → Likely Cause → Business Impact → Suggested Action — but the SDD's DB table
+   collapsed Evidence into `cause` with no dedicated column. The Constitution's identical
+   5-stage framing (Symptoms → Evidence → Diagnosis → Severity → Treatment Plan) makes the
+   omission worth fixing now, before Phase 4 builds on it: one additive field, no functional
+   scope change, and it makes both source documents mutually consistent instead of picking
+   one over the other.
+
+3. **Canonical terminology, no synonyms.** Symptoms / Evidence / Diagnosis / Severity /
+   Treatment Plan everywhere — UI, API docstrings, docs. Earlier branding-pass wording
+   ("Chief Complaint," "Prognosis") is retired in favor of the Constitution's exact terms.
+
+### Self-correction while implementing
+
+While wiring the Diagnosis/Dashboard endpoints for this change, found that the Phase 1 stub
+had drifted from the SDD's own API contract: it registered `GET /api/health-score` where the
+SDD (section 8) specifies `GET /api/health` for the Health Score endpoint (distinct from the
+plain `/health` liveness probe used for infra checks, which stays as-is). Fixed to match the
+SDD exactly as part of this pass, flagging it here rather than leaving it silently renamed.
+
+## 5. Branding pass — BusinessDNA identity (pre-Phase 2)
+
+Purely presentational: naming, copy, and route slugs only. No API contracts, DB schema, or
+component architecture changed — every rename below is a label over the same underlying
+data described in section 2.
+
+| Generic term | BusinessDNA term | Where it shows up |
+|---|---|---|
+| Upload | **Business Genome** | Nav label, page heading, route `/genome`. Framed as "sequencing" the business from its raw data. |
+| Health Dashboard | **Business Pulse** | Already the PRD's own term (section 6); now consistent everywhere — nav, route `/pulse`, "Pulse Score" instead of "Health Score", "Vitals" instead of "KPIs". |
+| Simulation / Decision Simulator | **Strategy Lab** | Nav label, page heading, route `/strategy-lab`. "What happens if..." framing kept — it's the strongest line in the PRD. |
+| Diagnosis | **Diagnosis** (styled as a doctor's report) | Canonical fields per the Constitution (section 5a): Symptoms, Evidence, Diagnosis, Severity, Treatment Plan, Confidence — a real API field each, not just a display label. |
+| Executive Report | Executive Report (unchanged name) | Kept as-is — it's already clear and matches how a founder would ask for it in a real meeting. |
+
+Route paths change (`/dashboard` → `/pulse`, `/simulation` → `/strategy-lab`) since URLs are
+part of the demo's visible surface; component file names, API paths (`/api/dashboard`,
+`/api/simulate`, etc.), and DB tables are untouched.
+
+## 6. Phase 2 scope (this pass) — implemented
+
+Upload Module per PRD Module 1 / SDD Phase 2: CSV upload (multiple files), validation,
+automatic dataset-type detection, and preview — now presented as "sequencing a Business
+Genome." Backend gains two additive endpoints beyond the SDD's original `POST /api/upload`
+(`GET /api/uploads` and `GET /api/uploads/{id}/preview`) to support the Preview feature and
+page-reload persistence without adding any new database columns — previews are re-derived
+on demand from the CSV already on disk (per gap #3), not stored as blobs.
+
+**Status: done and verified.**
+- `engine/parser.py` — extension/size validation, pandas parse, column-signature dataset-type
+  detection (tuned against `sample_data/*.csv`), preview + missing-value counts.
+- `api/upload.py` — `POST /api/upload` (batch, partial success per file), `GET /api/uploads`
+  (session-scoped list), `GET /api/uploads/{id}/preview` (on-demand re-parse, 404s on
+  session mismatch).
+- `frontend/src/pages/Upload.jsx` ("Business Genome") — drag-and-drop + file picker,
+  per-dataset status/type badges, inline preview table, session persisted to
+  `localStorage` and merged with `GET /api/uploads` on reload.
+- Verified end-to-end against the real sample CSVs: all five files correctly typed
+  (sales/customers/support/inventory/marketing), a malformed file rejected without failing
+  the rest of the batch, and cross-session access to another session's upload correctly
+  returns 404.
+
+## 7. Phase 3 scope (this pass) — implemented
+
+Business Pulse per PRD Module 2 / SDD Stage 2, built to the Constitution's principles:
+status-first (Healthy/Stable/Risky/Critical before any number), one-line executive summary
+before every chart, and the Business Genome Sequencing ceremony as a real-computation-gated
+transition rather than a fake spinner.
+
+**Status: done and verified.**
+- `engine/health.py` — deterministic per-category scoring for Revenue, Customer, Operations,
+  Marketing, Inventory from the session's uploaded CSVs (case-insensitive column matching,
+  graceful degradation when a category is missing or a column isn't found), 4-band status
+  (Healthy ≥85 / Stable ≥65 / Risky ≥40 / Critical <40), trend detection (Improving/
+  Declining/Flat), and overall Pulse composition (score, status, risk level, growth
+  potential, confidence — confidence scales with how many of the five data sources are
+  present). All formulas are named/auditable, matching the "heuristic MVP" caveat already
+  established for Simulation.
+- `engine/narrative.py` — turns those numbers into McKinsey-style executive sentences via
+  `services/llm.py`, with a deterministic fallback template per call so the product works
+  identically without an `ANTHROPIC_API_KEY` configured. LLM never invents numbers, only
+  phrases the ones Python already computed ("LLM explains, Python calculates").
+- `api/dashboard.py` — real `GET /api/dashboard` (full breakdown) and `GET /api/health`
+  (overall Pulse only, matching the SDD's dedicated Health Score endpoint — see the
+  self-correction note in section 5a). Both return an explicit `status: "empty" | "ready"`
+  discriminator so the frontend never has to guess.
+- `frontend/src/pages/Dashboard.jsx` ("Business Pulse") — overall card first (status word
+  largest, score/risk/growth potential/confidence secondary, per the Constitution's worked
+  example), then per-category cards (status → one-line summary → small trend sparkline →
+  score), instructive empty state (never a bare "No Data"), loading and error states.
+- `frontend/src/components/genome/GenomeSequencing.jsx` — the signature post-upload
+  ceremony (Reading Sales / Reading Customers / Finding Relationships / Learning Patterns),
+  shown only on the Genome → Pulse transition, gated on the real dashboard fetch resolving,
+  skippable.
+- Verified against the sample data's built-in story: Revenue came back Critical/Declining
+  and Operations Risky/Declining (the two problems deliberately seeded in `sample_data/`),
+  with Overall Risky / High risk / Low growth potential / 100% confidence (all five sources
+  present) — the engine surfaces the intended signal, not just plausible-looking numbers.
+- Diagnosis DB schema (section 5a decision #2) verified via `PRAGMA table_info`: `symptoms`,
+  `evidence`, `diagnosis`, `severity`, `treatment_plan`, `confidence` all present exactly as
+  decided, ahead of Phase 4.
