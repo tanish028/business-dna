@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Env files (never commit real secrets — only *.env.example ships)
+.env
+.env.local
+.env.*.local
+
+# Stray dev/scratch artifacts
+.testwrite

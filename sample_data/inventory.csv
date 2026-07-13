@@ -1,0 +1,49 @@
+product_id,product_name,category,warehouse,month,stock_level,reorder_point,stockout_flag
+P001,Aurora Desk Lamp,Home,WH-North,2026-01-01,197,25,False
+P001,Aurora Desk Lamp,Home,WH-South,2026-02-01,183,25,False
+P001,Aurora Desk Lamp,Home,WH-North,2026-03-01,190,25,False
+P001,Aurora Desk Lamp,Home,WH-North,2026-04-01,82,25,False
+P001,Aurora Desk Lamp,Home,WH-North,2026-05-01,183,25,False
+P001,Aurora Desk Lamp,Home,WH-North,2026-06-01,111,25,False
+P002,Zenith Office Chair,Home,WH-South,2026-01-01,102,25,False
+P002,Zenith Office Chair,Home,WH-North,2026-02-01,88,25,False
+P002,Zenith Office Chair,Home,WH-North,2026-03-01,153,25,False
+P002,Zenith Office Chair,Home,WH-North,2026-04-01,179,25,False
+P002,Zenith Office Chair,Home,WH-North,2026-05-01,190,25,False
+P002,Zenith Office Chair,Home,WH-North,2026-06-01,81,25,False
+P003,Pulse Fitness Tracker,Electronics,WH-South,2026-01-01,174,25,False
+P003,Pulse Fitness Tracker,Electronics,WH-North,2026-02-01,191,25,False
+P003,Pulse Fitness Tracker,Electronics,WH-South,2026-03-01,99,25,False
+P003,Pulse Fitness Tracker,Electronics,WH-North,2026-04-01,10,25,False
+P003,Pulse Fitness Tracker,Electronics,WH-North,2026-05-01,3,25,True
+P003,Pulse Fitness Tracker,Electronics,WH-North,2026-06-01,4,25,True
+P004,Nimbus Backpack,Accessories,WH-North,2026-01-01,197,25,False
+P004,Nimbus Backpack,Accessories,WH-North,2026-02-01,103,25,False
+P004,Nimbus Backpack,Accessories,WH-North,2026-03-01,171,25,False
+P004,Nimbus Backpack,Accessories,WH-South,2026-04-01,80,25,False
+P004,Nimbus Backpack,Accessories,WH-North,2026-05-01,181,25,False
+P004,Nimbus Backpack,Accessories,WH-North,2026-06-01,106,25,False
+P005,Comet Water Bottle,Accessories,WH-North,2026-01-01,171,25,False
+P005,Comet Water Bottle,Accessories,WH-South,2026-02-01,129,25,False
+P005,Comet Water Bottle,Accessories,WH-North,2026-03-01,160,25,False
+P005,Comet Water Bottle,Accessories,WH-North,2026-04-01,140,25,False
+P005,Comet Water Bottle,Accessories,WH-South,2026-05-01,170,25,False
+P005,Comet Water Bottle,Accessories,WH-North,2026-06-01,157,25,False
+P006,Orbit Wireless Mouse,Electronics,WH-South,2026-01-01,140,25,False
+P006,Orbit Wireless Mouse,Electronics,WH-North,2026-02-01,173,25,False
+P006,Orbit Wireless Mouse,Electronics,WH-North,2026-03-01,136,25,False
+P006,Orbit Wireless Mouse,Electronics,WH-North,2026-04-01,0,25,True
+P006,Orbit Wireless Mouse,Electronics,WH-South,2026-05-01,6,25,True
+P006,Orbit Wireless Mouse,Electronics,WH-North,2026-06-01,6,25,True
+P007,Ember Scented Candle,Home,WH-North,2026-01-01,169,25,False
+P007,Ember Scented Candle,Home,WH-North,2026-02-01,104,25,False
+P007,Ember Scented Candle,Home,WH-South,2026-03-01,188,25,False
+P007,Ember Scented Candle,Home,WH-North,2026-04-01,176,25,False
+P007,Ember Scented Candle,Home,WH-South,2026-05-01,100,25,False
+P007,Ember Scented Candle,Home,WH-South,2026-06-01,161,25,False
+P008,Drift Yoga Mat,Fitness,WH-South,2026-01-01,156,25,False
+P008,Drift Yoga Mat,Fitness,WH-South,2026-02-01,144,25,False
+P008,Drift Yoga Mat,Fitness,WH-South,2026-03-01,107,25,False
+P008,Drift Yoga Mat,Fitness,WH-South,2026-04-01,112,25,False
+P008,Drift Yoga Mat,Fitness,WH-North,2026-05-01,174,25,False
+P008,Drift Yoga Mat,Fitness,WH-North,2026-06-01,147,25,False

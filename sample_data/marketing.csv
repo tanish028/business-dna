@@ -1,0 +1,131 @@
+date,channel,campaign,spend,impressions,clicks,conversions
+2026-01-01,Google Ads,Google-Jan,208.47,10349,404,14
+2026-01-01,Meta Ads,Meta-Jan,179.48,9445,112,2
+2026-01-01,Email,Email-Jan,19.09,769,24,1
+2026-01-01,Organic,Organic-Jan,0.0,1380,17,1
+2026-01-01,Referral,Referral-Jan,7.58,390,4,0
+2026-01-08,Google Ads,Google-Jan,185.23,6047,167,12
+2026-01-08,Meta Ads,Meta-Jan,151.17,6174,187,11
+2026-01-08,Email,Email-Jan,22.85,730,13,0
+2026-01-08,Organic,Organic-Jan,0.0,1423,29,1
+2026-01-08,Referral,Referral-Jan,9.84,404,7,0
+2026-01-15,Google Ads,Google-Jan,214.43,9944,321,10
+2026-01-15,Meta Ads,Meta-Jan,181.89,6387,196,8
+2026-01-15,Email,Email-Jan,23.49,1324,26,1
+2026-01-15,Organic,Organic-Jan,0.0,1325,31,2
+2026-01-15,Referral,Referral-Jan,10.36,451,6,0
+2026-01-22,Google Ads,Google-Jan,252.18,10739,115,3
+2026-01-22,Meta Ads,Meta-Jan,193.53,7644,303,17
+2026-01-22,Email,Email-Jan,20.57,863,8,0
+2026-01-22,Organic,Organic-Jan,0.0,1855,68,1
+2026-01-22,Referral,Referral-Jan,5.95,347,5,0
+2026-01-29,Google Ads,Google-Jan,242.37,10705,194,6
+2026-01-29,Meta Ads,Meta-Jan,162.34,7292,107,7
+2026-01-29,Email,Email-Jan,14.51,806,14,0
+2026-01-29,Organic,Organic-Jan,0.0,1742,55,2
+2026-01-29,Referral,Referral-Jan,12.06,704,10,0
+2026-02-05,Google Ads,Google-Feb,215.46,6850,266,6
+2026-02-05,Meta Ads,Meta-Feb,205.73,8167,198,7
+2026-02-05,Email,Email-Feb,24.84,920,35,2
+2026-02-05,Organic,Organic-Feb,0.0,1352,33,2
+2026-02-05,Referral,Referral-Feb,12.46,609,12,0
+2026-02-12,Google Ads,Google-Feb,244.49,11871,336,18
+2026-02-12,Meta Ads,Meta-Feb,182.04,8353,169,7
+2026-02-12,Email,Email-Feb,15.19,769,10,0
+2026-02-12,Organic,Organic-Feb,0.0,1469,17,0
+2026-02-12,Referral,Referral-Feb,8.74,371,6,0
+2026-02-19,Google Ads,Google-Feb,291.64,10791,390,15
+2026-02-19,Meta Ads,Meta-Feb,175.25,10072,394,26
+2026-02-19,Email,Email-Feb,20.37,950,25,0
+2026-02-19,Organic,Organic-Feb,0.0,898,33,2
+2026-02-19,Referral,Referral-Feb,10.07,537,14,1
+2026-02-26,Google Ads,Google-Feb,275.94,14139,399,27
+2026-02-26,Meta Ads,Meta-Feb,163.19,6115,164,12
+2026-02-26,Email,Email-Feb,20.58,811,29,1
+2026-02-26,Organic,Organic-Feb,0.0,803,23,0
+2026-02-26,Referral,Referral-Feb,8.02,358,10,0
+2026-03-05,Google Ads,Google-Mar,199.81,11738,211,9
+2026-03-05,Meta Ads,Meta-Mar,179.0,9544,321,11
+2026-03-05,Email,Email-Mar,18.71,641,22,0
+2026-03-05,Organic,Organic-Mar,0.0,1005,16,0
+2026-03-05,Referral,Referral-Mar,7.89,321,9,0
+2026-03-12,Google Ads,Google-Mar,217.26,11625,449,22
+2026-03-12,Meta Ads,Meta-Mar,139.37,5494,200,6
+2026-03-12,Email,Email-Mar,22.28,1210,18,1
+2026-03-12,Organic,Organic-Mar,0.0,1739,23,1
+2026-03-12,Referral,Referral-Mar,7.81,406,6,0
+2026-03-19,Google Ads,Google-Mar,209.8,8071,272,12
+2026-03-19,Meta Ads,Meta-Mar,159.69,8712,89,3
+2026-03-19,Email,Email-Mar,20.96,719,7,0
+2026-03-19,Organic,Organic-Mar,0.0,1363,16,0
+2026-03-19,Referral,Referral-Mar,7.19,411,5,0
+2026-03-26,Google Ads,Google-Mar,223.8,10441,290,18
+2026-03-26,Meta Ads,Meta-Mar,175.68,5838,106,3
+2026-03-26,Email,Email-Mar,22.01,1126,26,0
+2026-03-26,Organic,Organic-Mar,0.0,763,15,0
+2026-03-26,Referral,Referral-Mar,8.87,280,5,0
+2026-04-02,Google Ads,Google-Apr,133.3,4565,159,6
+2026-04-02,Meta Ads,Meta-Apr,96.87,2979,68,2
+2026-04-02,Email,Email-Apr,17.42,615,17,1
+2026-04-02,Organic,Organic-Apr,0.0,1818,33,1
+2026-04-02,Referral,Referral-Apr,10.28,483,17,0
+2026-04-09,Google Ads,Google-Apr,138.73,7146,99,2
+2026-04-09,Meta Ads,Meta-Apr,98.31,3149,45,2
+2026-04-09,Email,Email-Apr,11.59,674,11,0
+2026-04-09,Organic,Organic-Apr,0.0,1231,24,1
+2026-04-09,Referral,Referral-Apr,6.1,320,7,0
+2026-04-16,Google Ads,Google-Apr,145.61,6660,194,8
+2026-04-16,Meta Ads,Meta-Apr,118.39,4102,142,9
+2026-04-16,Email,Email-Apr,11.44,497,6,0
+2026-04-16,Organic,Organic-Apr,0.0,1034,17,0
+2026-04-16,Referral,Referral-Apr,7.42,374,4,0
+2026-04-23,Google Ads,Google-Apr,143.08,7285,177,3
+2026-04-23,Meta Ads,Meta-Apr,136.6,7206,277,21
+2026-04-23,Email,Email-Apr,17.02,580,11,0
+2026-04-23,Organic,Organic-Apr,0.0,1799,54,1
+2026-04-23,Referral,Referral-Apr,6.93,367,9,0
+2026-04-30,Google Ads,Google-Apr,94.81,4827,127,2
+2026-04-30,Meta Ads,Meta-Apr,98.13,4680,76,4
+2026-04-30,Email,Email-Apr,14.52,438,13,0
+2026-04-30,Organic,Organic-Apr,0.0,1253,31,2
+2026-04-30,Referral,Referral-Apr,7.84,328,4,0
+2026-05-07,Google Ads,Google-May,141.61,6915,198,7
+2026-05-07,Meta Ads,Meta-May,106.29,4382,94,6
+2026-05-07,Email,Email-May,13.54,712,12,0
+2026-05-07,Organic,Organic-May,0.0,1033,22,1
+2026-05-07,Referral,Referral-May,8.53,371,8,0
+2026-05-14,Google Ads,Google-May,117.1,5873,194,6
+2026-05-14,Meta Ads,Meta-May,133.28,4449,96,2
+2026-05-14,Email,Email-May,14.78,857,13,0
+2026-05-14,Organic,Organic-May,0.0,1111,38,2
+2026-05-14,Referral,Referral-May,8.85,500,17,0
+2026-05-21,Google Ads,Google-May,144.9,4583,131,7
+2026-05-21,Meta Ads,Meta-May,125.73,7107,124,6
+2026-05-21,Email,Email-May,15.65,614,10,0
+2026-05-21,Organic,Organic-May,0.0,1183,19,1
+2026-05-21,Referral,Referral-May,8.43,351,6,0
+2026-05-28,Google Ads,Google-May,115.98,5573,83,4
+2026-05-28,Meta Ads,Meta-May,111.79,5234,97,7
+2026-05-28,Email,Email-May,14.93,831,14,0
+2026-05-28,Organic,Organic-May,0.0,500,17,0
+2026-05-28,Referral,Referral-May,7.85,437,16,1
+2026-06-04,Google Ads,Google-Jun,100.48,3929,84,4
+2026-06-04,Meta Ads,Meta-Jun,100.95,3511,40,1
+2026-06-04,Email,Email-Jun,15.21,543,12,0
+2026-06-04,Organic,Organic-Jun,0.0,655,12,0
+2026-06-04,Referral,Referral-Jun,6.77,263,2,0
+2026-06-11,Google Ads,Google-Jun,166.58,5706,135,10
+2026-06-11,Meta Ads,Meta-Jun,95.71,5694,213,5
+2026-06-11,Email,Email-Jun,17.18,843,32,2
+2026-06-11,Organic,Organic-Jun,0.0,1475,22,0
+2026-06-11,Referral,Referral-Jun,7.22,373,8,0
+2026-06-18,Google Ads,Google-Jun,177.28,9014,164,3
+2026-06-18,Meta Ads,Meta-Jun,90.3,4235,50,3
+2026-06-18,Email,Email-Jun,17.07,622,13,0
+2026-06-18,Organic,Organic-Jun,0.0,576,14,0
+2026-06-18,Referral,Referral-Jun,7.2,304,11,0
+2026-06-25,Google Ads,Google-Jun,169.24,5300,63,4
+2026-06-25,Meta Ads,Meta-Jun,105.87,4068,75,3
+2026-06-25,Email,Email-Jun,15.65,845,9,0
+2026-06-25,Organic,Organic-Jun,0.0,885,15,0
+2026-06-25,Referral,Referral-Jun,7.84,235,6,0

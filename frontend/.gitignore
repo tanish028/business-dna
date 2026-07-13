@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.local
+
+# Unused Vite scaffold defaults left on disk, deliberately not tracked
+README.md
+src/App.css
+src/assets/
+public/icons.svg
